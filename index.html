@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logic City</title>
+<meta name="description" content="Logic City: a night city that is a real working computer. Every building is a part, every light is a signal.">
+<link rel="canonical" href="https://hudhaifa-1.github.io/logic-city/">
+<meta name="theme-color" content="#0b1120">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Logic City">
+<meta property="og:description" content="A night city that is a real working computer. Play Snake on it, break a building, and repair it.">
+<meta property="og:url" content="https://hudhaifa-1.github.io/logic-city/">
+<meta property="og:image" content="https://hudhaifa-1.github.io/logic-city/docs/city.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Cpath d='M9 8h6a8 8 0 0 1 0 16H9z' fill='%23ffb65c'/%3E%3Cpath d='M3 12h6M3 20h6M23 16h6' stroke='%23ffb65c' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="start">
+<canvas id="gl"></canvas>
+<div id="signs"></div>
+
+<header id="top">
+  <div id="brand"><b data-t="title"></b><span id="status"></span></div>
+  <nav>
+    <button id="b-home" data-icon="home" data-tip="home"></button>
+    <button id="b-about" class="text" data-u="about"></button>
+    <button id="b-lang" class="text"></button>
+    <button id="b-sound" data-icon="sound" data-tip="soundOn"></button>
+  </nav>
+</header>
+
+<div id="news" role="status" hidden><p></p><button id="b-repair" class="text" data-u="repair"></button></div>
+
+<section id="dock">
+  <div id="programs" role="group" data-tip="programs"></div>
+  <div id="about-program">
+    <p id="line"></p>
+    <form id="ask" hidden></form>
+    <div id="acts"></div>
+  </div>
+  <div id="time">
+    <button id="b-pause" data-icon="pause" data-tip="pause"></button>
+    <button id="b-one" data-icon="one" data-tip="one"></button>
+    <label id="speed"><span data-u="slowEnd"></span><input id="rate" type="range" min="0" max="1000" value="1000" data-tip="time"><span data-u="fastEnd"></span></label>
+    <button id="b-learn" class="text main"><i data-icon="learn"></i><span data-u="learn"></span></button>
+    <button id="b-storm" class="text"><i data-icon="bolt"></i><span data-u="storm"></span></button>
+  </div>
+</section>
+
+<aside id="card" hidden></aside>
+
+<aside id="code" hidden>
+  <header><h2 data-u="code"></h2><button class="x" data-icon="x" data-tip="close"></button></header>
+  <ol id="lines" dir="ltr"></ol>
+  <textarea id="own" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" hidden></textarea>
+  <p id="bad" hidden></p>
+  <footer><button id="b-change" class="text main" data-u="change"></button><button id="b-run" class="text main" data-u="run"></button></footer>
+</aside>
+
+<div id="tour" hidden>
+  <div id="dots"></div>
+  <h2></h2><p></p><div id="bits" dir="ltr"></div>
+  <div class="row"><button id="t-leave" class="text" data-u="leave"></button><button id="t-next" class="text main" data-u="next"></button></div>
+</div>
+
+<section id="visit" hidden><div><h2></h2><p></p></div><div class="row"><button id="v-back" class="text"></button><button id="v-city" class="text main" data-u="stopPlay"></button></div></section>
+
+<section id="job" hidden>
+  <button id="j-out" class="x" data-icon="x" data-tip="stopPlay"></button>
+  <div id="shots"></div>
+  <div id="job-text"><div id="job-head"><span></span><i id="job-lights"></i></div><h2></h2><p></p></div>
+  <div class="row"><button id="j-leave" class="text" data-u="allMissions"></button><button id="j-hint" class="text" data-u="hint"></button><button id="j-next" class="text main"></button></div>
+</section>
+
+<div id="game" hidden>
+  <button id="g-back" class="text" data-u="stopPlay"></button>
+  <output id="score"></output>
+  <div id="pad" dir="ltr" role="group" data-tip="keys"><button data-k="0" data-tip="up" data-icon="up"></button><button data-k="3" data-tip="left" data-icon="left"></button><button data-k="1" data-tip="right" data-icon="right"></button><button data-k="2" data-tip="down" data-icon="down"></button></div>
+</div>
+
+<div id="caption" hidden><p></p><button id="c-skip" class="text" data-u="skip"></button></div>
+
+<div id="start">
+  <div id="hello">
+    <h1><span lang="en">Logic City<small>A city that is a real computer</small></span><span lang="ar" dir="rtl">مدينة المنطق<small>مدينة هي حاسوب حقيقي</small></span></h1>
+    <div id="pick" hidden><button class="text main" data-lang="en" lang="en">English</button><button class="text main" data-lang="ar" lang="ar">العربية</button></div>
+    <div id="welcome" hidden><p id="gift" data-u="gift" hidden></p><p><span data-t="intro"></span> <span id="playing" data-t="playing"></span></p><button id="b-enter" class="text main" data-u="enter"></button></div>
+  </div>
+</div>
+
+<dialog id="guide"><button class="x" data-icon="x" data-tip="close"></button><div id="guide-body"></div></dialog>
+<dialog id="shop">
+  <header><h2></h2><div id="shop-tabs"></div><button class="x" data-icon="x" data-tip="close"></button></header>
+  <div id="shop-text"><h3></h3><p></p><p class="say" role="status" hidden></p></div>
+  <div id="shop-board" dir="ltr"><svg role="img" data-tip="workshop"></svg><div id="tray"></div></div>
+  <div id="shop-side"><table dir="ltr"></table><div class="row"><button id="s-clear" class="text"></button><button id="s-hint" class="text"></button><button id="s-see" class="text"></button><button id="s-next" class="text main"></button></div></div>
+</dialog>
+<dialog id="learn"><button class="x" data-icon="x" data-tip="close"></button><div id="learn-body"></div></dialog>
+<p id="fail" hidden></p>
+
+<script src="src/computer.js"></script>
+<script src="src/plan.js"></script>
+<script src="src/roads.js"></script>
+<script src="src/sim.js"></script>
+<script src="src/language.js"></script>
+<script src="src/programs.js"></script>
+<script src="src/missions.js"></script>
+<script src="src/pictures.js"></script>
+<script src="src/words.js"></script>
+<script src="src/shapes.js"></script>
+<script src="src/shaders.js"></script>
+<script src="src/render.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/workshop.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
